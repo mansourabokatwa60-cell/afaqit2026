@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>آفاق | AFAQ 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#061528;--bg2:#0a2340;--card:#0c2a4d;--blue:#c9a45c;--glow:#e3c27d;--txt:#e8eef8;--mut:#a9bbd4;--line:#1d3d66;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#17407355,transparent),var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;line-height:1.8}
+header{position:sticky;top:0;z-index:20;background:#061528e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none}
+.logo,.biglogo{border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;color:#0a2a4d;font-weight:800;position:relative;box-shadow:0 0 18px #c9a45c66}
+.logo{width:46px;height:46px;font-size:22px}
+.biglogo{width:clamp(130px,22vw,190px);aspect-ratio:1;margin-bottom:14px;font-size:44px;box-shadow:0 0 40px #c9a45c55}
+.logo img,.biglogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:6px 14px;border-radius:999px;font-weight:500;font-size:15px}
+nav a.on,nav a:hover{background:var(--blue);color:#0a2a4d}
+#menu{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:20px}
+main{flex:1;max-width:1150px;width:100%;margin:auto;padding:28px 18px}
+.page{display:none;animation:in .5s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,7vw,68px);font-weight:800;line-height:1.2}
+h2{font-size:clamp(24px,4vw,36px);margin-bottom:14px}
+.glow{color:var(--glow);text-shadow:0 0 28px #c9a45caa}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.tag{font-size:clamp(20px,3vw,28px);color:var(--glow);margin:8px 0 18px}
+.btn{display:inline-block;background:var(--blue);color:#0a2a4d;border:0;padding:12px 26px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 6px 22px #c9a45c55}
+.btn.alt{background:transparent;color:var(--glow);border:1px solid var(--blue);box-shadow:none}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px}
+.slides{position:relative;min-height:230px;margin-top:22px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:center}
+.slide.on{opacity:1}.slide h3{font-size:24px;color:var(--glow)}.slide p{font-size:19px}
+.dots{display:flex;gap:8px;margin-top:12px}.dots i{width:28px;height:5px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--blue)}
+.qrbox{text-align:center}.qrbox #qr{display:inline-block;background:#fff;padding:12px;border-radius:14px;margin:12px 0}
+.phrase{margin-top:26px;text-align:center;min-height:120px;display:grid;place-items:center;border-color:var(--blue)}
+#ph{font-size:clamp(22px,3.8vw,38px);font-weight:700;color:var(--glow);transition:opacity .7s,transform .7s}
+#ph.out{opacity:0;transform:translateY(10px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.step{text-align:center}.step .n{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#0a2a4d;font-size:26px;font-weight:800;display:grid;place-items:center;margin:0 auto 8px;box-shadow:0 0 22px #c9a45c66}
+.step h3{font-size:20px}.step p{color:var(--mut);font-size:15px}
+.stats{display:grid;grid-template-columns:1fr;max-width:260px;margin:26px auto 0}
+.stat{text-align:center}.stat b{display:block;font-size:34px;color:var(--glow)}.stat span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card h3{margin-bottom:4px}.card p{color:var(--mut);font-size:15px}
+.quote{border-inline-start:4px solid var(--blue);padding:14px 18px;font-size:clamp(18px,2.6vw,24px);background:#0c2a4d88;border-radius:12px;margin:20px 0}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:6px;font-weight:500}
+input,select{background:#071a33;color:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+input:focus,select:focus{outline:2px solid var(--blue)}
+.idcard{max-width:420px;margin:0 auto;text-align:center;border:2px solid var(--blue);box-shadow:0 0 36px #c9a45c44;background:linear-gradient(160deg,#0c2a4d,#061528)}
+.idcard .logo{width:72px;height:72px;margin:0 auto 10px}
+.idcard small{color:var(--mut);display:block}
+.idcard .who{font-size:26px;font-weight:800;margin:8px 0 2px}
+.code{font-size:28px;letter-spacing:3px;color:var(--glow);font-weight:800;direction:ltr;margin:10px 0;border:1px dashed var(--blue);border-radius:10px;padding:4px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(800px 500px at 50% 40%,#17407388,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1s;cursor:pointer}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .biglogo{animation:pulse 2.4s ease-in-out infinite}
+#splash h1,#splash p{animation:up 1.2s ease both}#splash p{animation-delay:.5s;font-size:clamp(20px,3.4vw,30px);color:var(--glow)}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 70px #c9a45caa}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);text-align:center;padding:18px;color:var(--mut);font-size:14px}
+footer b{color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}#menu{display:block}nav{display:none;position:absolute;top:100%;inset-inline:0;background:#061528fa;flex-direction:column;padding:12px 18px;border-bottom:1px solid var(--line)}nav.open{display:flex}.slides{min-height:260px}}
+
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img{max-width:100%}
+header{padding-top:env(safe-area-inset-top,0px)}footer{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.thx{text-align:center;padding:clamp(26px,5vw,52px);border-color:var(--blue);box-shadow:0 0 40px #c9a45c33;margin-bottom:20px}
+.thx .star{font-size:clamp(34px,6vw,52px)}
+.thx .big{font-size:clamp(22px,4vw,38px);font-weight:800;color:var(--glow);line-height:1.6;margin-top:6px}
+.thx .sub{font-size:clamp(16px,2.4vw,22px);color:var(--txt);margin-top:12px}
+.thx .sig{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:clamp(14px,2vw,17px)}
+@media(min-width:1500px){body{font-size:19px}main,.bar{max-width:1400px}}
+@media(max-width:480px){.bar{padding:8px 12px}.brand span:last-child{font-size:16px}main{padding:18px 12px}.card{padding:16px}.btn{display:block;width:100%;text-align:center;margin-bottom:8px}.slides{min-height:300px}.code{font-size:22px}.stats{max-width:100%}}
+</style>
+</head>
+<body>
+
+<div id="splash" hidden>
+<div class="biglogo">آفاق<img src="logo.png" alt="" onerror="this.remove()"></div>
+<h1>أهلاً بكم في <span class="glow">آفاق</span></h1>
+<p>طموحٌ يستحق أن يصل.</p>
+</div>
+
+<header><div class="bar">
+<a class="brand" href="#home"><span class="logo">آ<img src="emblem.png" alt="شعار الاتحاد" onerror="this.remove()"></span><span>آفاق 2026</span></a>
+<button id="menu" aria-label="القائمة">☰</button>
+<nav id="nav">
+<a href="#home">الرئيسية</a><a href="#about">عن آفاق</a><a href="#register">تسجيل الحضور</a><a href="#thanks">الشكر</a>
+</nav></div></header>
+
+<main>
+<section class="page" id="home">
+<div class="hero">
+<div>
+<div class="biglogo">آفاق<img src="logo.png" alt="شعار اتحاد طلبة كلية تقنية المعلومات" onerror="this.remove()"></div>
+<p class="glow" style="font-weight:700">اتحاد طلبة كلية تقنية المعلومات – جامعة سرت</p>
+<h1>آفاق <span class="glow">AFAQ 2026</span></h1>
+<p class="tag">طموحٌ يستحق أن يصل.</p>
+<a class="btn" href="#register">سجّل حضورك</a> <a class="btn alt" href="#about">اكتشف آفاق</a>
+<div class="card slides" id="slides">
+<div class="slide on"><h3>مرحباً بكم في آفاق</h3><p>تجربة طلابية تجمع المعرفة والإبداع والثقة وتفتح أبواب المستقبل.</p></div>
+<div class="slide"><h3>المعرفة • الإبداع • الثقة • المستقبل</h3><p>أربع قيم تجمعنا في آفاق.</p></div>
+<div class="slide"><h3>طموحٌ يستحق أن يصل</h3><p>نظّمه لكم اتحاد طلبة كلية تقنية المعلومات – جامعة سرت.</p></div>
+<div class="slide"><h3>ثبّت حضورك الآن</h3><p>امسح رمز QR بهاتفك وسجّل حضورك في ثوانٍ، دون الحاجة إلى تصريح.</p></div>
+</div>
+<div class="dots" id="dots"></div>
+</div>
+<div class="card qrbox">
+<h3>امسح للتسجيل</h3>
+<div id="qr"></div>
+<p style="color:var(--mut)">وجّه كاميرا هاتفك نحو الرمز</p>
+<button class="btn alt" id="fs" style="margin-top:12px">وضع المدرج (ملء الشاشة)</button>
+</div>
+</div>
+
+<div class="card phrase"><div id="ph"></div></div>
+
+<div class="steps">
+<div class="card step"><div class="n">1</div><h3>امسح الرمز</h3><p>وجّه كاميرا هاتفك نحو رمز QR على الشاشة.</p></div>
+<div class="card step"><div class="n">2</div><h3>اكتب اسمك</h3><p>أدخل اسمك وتخصصك في ثوانٍ.</p></div>
+<div class="card step"><div class="n">3</div><h3>ثبّت حضورك</h3><p>احصل على بطاقة حضورك الرقمية واحتفظ بها.</p></div>
+</div>
+
+<div class="stats"><div class="card stat"><b id="cnt">0</b><span>حضور مسجّل</span></div></div>
+</section>
+
+<section class="page" id="about">
+<h2>عن <span class="glow">آفاق</span></h2>
+<div class="card">
+<h3>ما هو آفاق؟</h3>
+<p style="font-size:18px;color:var(--txt)">آفاق تجربة طلابية تهدف إلى تجاوز الإطار التقليدي للملتقيات الجامعية، من خلال الجمع بين المعرفة والإبداع وتبادل الخبرات، وتنمية الثقة بالنفس، وربط الحياة الجامعية بفرص المستقبل.</p>
+</div>
+<div class="quote">«لسنا هنا لمجرد إقامة فعالية، بل لنفتح آفاقاً جديدة للمعرفة والإبداع وصناعة المستقبل».</div>
+<div class="grid">
+<div class="card"><h3>الجهة المنظمة</h3><p>اتحاد طلبة كلية تقنية المعلومات – جامعة سرت.</p></div>
+<div class="card"><h3>الهوية الفكرية</h3><p>المعرفة • الإبداع • الثقة • المستقبل.</p></div>
+<div class="card"><h3>لماذا آفاق؟</h3><p>مساحة للمعرفة والإبداع، واكتشاف قدرات الطلبة، وتعزيز الثقة، وربط التعلم بفرص المستقبل.</p></div>
+</div>
+</section>
+
+<section class="page" id="register">
+<h2>تسجيل <span class="glow">الحضور</span></h2>
+<form id="form" class="card">
+<label>الاسم الكامل<input id="n" required maxlength="60" autocomplete="name"></label>
+<label>التخصص<select id="m"><option>هندسة البرمجيات</option><option>شبكات واتصالات</option><option>علوم الحاسوب</option><option>الذكاء الاصطناعي</option><option>الأمن السيبراني</option><option>ضيف / آخر</option></select></label>
+<button class="btn" type="submit">ثبّت حضوري</button>
+</form>
+<div id="done" hidden>
+<div class="card idcard">
+<div class="logo">آ<img src="emblem.png" alt="" onerror="this.remove()"></div>
+<small>بطاقة حضور</small>
+<h3 style="color:var(--glow)">آفاق | AFAQ 2026</h3>
+<div class="who" id="dn"></div>
+<small id="dm"></small>
+<div class="code" id="dc"></div>
+<small id="dt"></small>
+<small style="margin-top:8px">اتحاد طلبة كلية تقنية المعلومات – جامعة سرت</small>
+</div>
+<div class="acts"><button class="btn" id="save">حفظ البطاقة كصورة</button><a class="btn alt" href="#home">العودة للرئيسية</a><button class="btn alt" id="again">تسجيل شخص آخر</button></div>
+<p id="msg" style="text-align:center;color:var(--mut);margin-top:10px"></p>
+</div>
+</section>
+
+<section class="page" id="thanks">
+<h2>الشكر <span class="glow">والتكريم</span></h2>
+<div class="card thx">
+<div class="star">✨</div>
+<p class="big">شكراً لكل من حضر وشارك وآمن بأن الطموح يستحق أن يصل.</p>
+<p class="sub">بحضوركم صنعتم آفاق، وبثقتكم فتحتم أبواباً جديدة للمعرفة والإبداع. أنتم الأثر، وأنتم بداية الحكاية.</p>
+<div class="sig">اتحاد طلبة كلية تقنية المعلومات – جامعة سرت</div>
+</div>
+<div class="grid">
+<div class="card"><h3>الجهة المنظمة</h3><p>اتحاد طلبة كلية تقنية المعلومات – جامعة سرت.</p></div>
+<div class="card"><h3>إدارة الكلية</h3><p>شكراً لدعمكم وتعاونكم.</p></div>
+<div class="card"><h3>المشاركون والضيوف</h3><p>شكراً لكل من أثرى آفاق بحضوره ومشاركته.</p></div>
+<div class="card"><h3>اللجنة المنظمة والمتطوعون</h3><p>شكراً لكل من ساهم في نجاح البرنامج.</p></div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 <b>اتحاد طلبة كلية تقنية المعلومات – جامعة سرت</b> · جميع الحقوق محفوظة<br>تصميم وتطوير: <b>منصور أبو خطوة</b></footer>
+
+<script>
+var pages=["home","about","register","thanks"];
+function route(){var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+document.getElementById("nav").classList.remove("open");window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+document.getElementById("menu").onclick=function(){document.getElementById("nav").classList.toggle("open")};
+
+/* شاشة الترحيب: تظهر فقط عند فتح الصفحة الرئيسية */
+var sp=document.getElementById("splash");
+if(!location.hash||location.hash==="#home"){sp.hidden=false;
+function closeSp(){sp.classList.add("hide");setTimeout(function(){sp.hidden=true},1000)}
+sp.onclick=closeSp;setTimeout(closeSp,4500)}
+
+/* شرائح المقدمة */
+var sl=document.querySelectorAll(".slide"),dt=document.getElementById("dots"),si=0;
+dt.innerHTML=Array.prototype.map.call(sl,function(){return "<i></i>"}).join("");
+function show(){sl.forEach(function(s,i){s.classList.toggle("on",i===si)});dt.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===si)})}
+show();setInterval(function(){si=(si+1)%sl.length;show()},6000);
+
+/* العبارات التحفيزية */
+var phrases=["كل فكرة عظيمة بدأت بخطوة جريئة.","حين تؤمن بقدراتك، تتسع أمامك الآفاق.","الجامعة بداية الطريق، وأنت من يرسم وجهته.","اسأل، جرّب، أبدع... فالمستقبل يُصنع ولا يُنتظر.","ثقتك بنفسك أول مشروع ناجح تبنيه.","المعرفة تفتح الأبواب، والإبداع يصنع الفرق.","لا تنتظر الفرصة، اصنعها.","كل نجاح كبير بدأ بحلم صغير وإصرار كبير.","طموحك يستحق أن يصل، فابدأ اليوم.","معاً نصنع آفاقاً أوسع."];
+var ph=document.getElementById("ph"),pi=0;ph.textContent=phrases[0];
+setInterval(function(){ph.classList.add("out");setTimeout(function(){pi=(pi+1)%phrases.length;ph.textContent=phrases[pi];ph.classList.remove("out")},700)},5500);
+
+/* QR + ملء الشاشة */
+try{new QRCode(document.getElementById("qr"),{text:location.href.split("#")[0]+"#register",width:190,height:190})}catch(e){}
+document.getElementById("fs").onclick=function(){try{document.documentElement.requestFullscreen()}catch(e){}};
+
+/* تسجيل الحضور وبطاقة الحضور */
+var K="afaq26",cur=null;
+function local(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+document.getElementById("cnt").textContent=local().length;
+function showDone(r){cur=r;document.getElementById("form").hidden=true;document.getElementById("done").hidden=false;
+document.getElementById("dn").textContent=r.name;document.getElementById("dm").textContent=r.major;
+document.getElementById("dc").textContent=r.code;document.getElementById("dt").textContent=r.time}
+var prev=local()[0];if(prev)showDone(prev);
+document.getElementById("form").onsubmit=function(e){e.preventDefault();
+var r={name:document.getElementById("n").value.trim(),major:document.getElementById("m").value,
+code:"AF-"+Math.random().toString(36).slice(2,7).toUpperCase(),time:new Date().toLocaleString("ar-LY")};
+try{var a=local();a.unshift(r);localStorage.setItem(K,JSON.stringify(a));document.getElementById("cnt").textContent=a.length}catch(x){}
+showDone(r)};
+document.getElementById("again").onclick=function(){document.getElementById("done").hidden=true;document.getElementById("form").hidden=false;document.getElementById("n").value="";document.getElementById("msg").textContent=""};
+
+/* حفظ البطاقة كصورة */
+document.getElementById("save").onclick=function(){
+var msg=document.getElementById("msg");if(!cur)return;
+var W=840,H=520,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0c2a4d");g.addColorStop(1,"#061528");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle="#c9a45c";x.lineWidth=6;x.strokeRect(14,14,W-28,H-28);
+x.direction="rtl";x.textAlign="center";
+function draw(img){
+if(img){x.save();x.beginPath();x.arc(W/2,95,52,0,7);x.closePath();x.clip();x.fillStyle="#fff";x.fillRect(W/2-52,43,104,104);x.drawImage(img,W/2-52,43,104,104);x.restore()}
+x.fillStyle="#9fb0cc";x.font="22px Tajawal,Tahoma,sans-serif";x.fillText("بطاقة حضور",W/2,180);
+x.fillStyle="#e3c27d";x.font="bold 34px Tajawal,Tahoma,sans-serif";x.fillText("آفاق | AFAQ 2026",W/2,225);
+x.fillStyle="#fff";x.font="bold 44px Tajawal,Tahoma,sans-serif";x.fillText(cur.name,W/2,295);
+x.fillStyle="#9fb0cc";x.font="24px Tajawal,Tahoma,sans-serif";x.fillText(cur.major,W/2,337);
+x.fillStyle="#e3c27d";x.font="bold 40px monospace";x.fillText(cur.code,W/2,392);
+x.fillStyle="#9fb0cc";x.font="20px Tajawal,Tahoma,sans-serif";x.fillText(cur.time,W/2,430);
+x.fillText("اتحاد طلبة كلية تقنية المعلومات – جامعة سرت",W/2,475);
+try{var l=document.createElement("a");l.download="afaq-card-"+cur.code+".png";l.href=c.toDataURL("image/png");l.click();msg.textContent="تم حفظ البطاقة ✅"}
+catch(e){msg.textContent="تعذّر الحفظ تلقائياً، خذ لقطة شاشة للبطاقة."}}
+var im=new Image();im.onload=function(){draw(im)};im.onerror=function(){draw(null)};im.src="emblem.png"};
+</script>
+</body>
+</html>
